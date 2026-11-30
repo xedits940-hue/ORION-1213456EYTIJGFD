@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Bug": {
+      "title": "Bug Report",
+      "description": "Bug report submitted by a user",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "severity": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["title", "description", "userId"]
+    },
+    "Memory": {
+      "title": "User Neural Memory",
+      "description": "Long-term persistent facts and profile information remembered by Orion about the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string" },
+        "content": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "category", "content"]
+    },
+    "ChatMessage": {
+      "title": "Conversation Message",
+      "description": "Persistent conversation log between Orion and the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string" },
+        "content": { "type": "string", "maxLength": 10000 },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["userId", "role", "content"]
+    }
+  },
+  "firestore": {
+    "/bugs/{bugId}": {
+      "schema": "Bug",
+      "description": "Collection of user-submitted bug reports"
+    },
+    "/memories/{memoryId}": {
+      "schema": "Memory",
+      "description": "Collection of long-term neural memories about users"
+    },
+    "/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Collection of persistent conversation messages between users and Orion"
+    }
+  }
+}

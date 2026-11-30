@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>𝐎𝐑𝐈𝐎𝐍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #000;
+        color: #fff;
+        overflow: hidden; /* Prevent scrolling for the immersive experience */
+      }
+      /* Custom Animations */
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.2; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.2); }
+      }
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+      }
+      @keyframes shimmer {
+        0% { background-position: -200%; }
+        100% { background-position: 200%; }
+      }
+      .animate-shimmer {
+        background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 2s infinite linear;
+        /* Only animate on hover/interaction usually, or continuous for effect */
+      }
+      .text-shine {
+        position: relative;
+        overflow: hidden;
+      }
+      .text-shine::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+        transition: left 0.8s ease-in-out;
+      }
+      .text-shine:hover::after {
+        left: 100%;
+      }
+      @keyframes shineRightToLeft {
+        0% { background-position: 200% center; }
+        100% { background-position: -200% center; }
+      }
+      .footer-shine-text {
+        background: linear-gradient(to right, rgba(255,255,255,0.7) 40%, rgba(255,255,255,1) 50%, rgba(255,255,255,0.7) 60%);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shineRightToLeft 8s linear infinite;
+      }
+      .footer-shine-text-blue {
+        background: linear-gradient(to right, rgba(191,219,254,0.7) 40%, rgba(255,255,255,1) 50%, rgba(191,219,254,0.7) 60%);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shineRightToLeft 8s linear infinite;
+      }
+      .footer-shine-text-red {
+        background: linear-gradient(to right, rgba(248,113,113,0.7) 40%, rgba(255,255,255,1) 50%, rgba(248,113,113,0.7) 60%);
+        background-size: 200% auto;
+        color: transparent;
+        -webkit-background-clip: text;
+        background-clip: text;
+        animation: shineRightToLeft 8s linear infinite;
+      }
+      @media (pointer: fine) {
+        *, body, html {
+          cursor: url("data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PScwIDAgMjQgMjQnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgd2lkdGg9JzE2JyBoZWlnaHQ9JzE2Jz4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0nc2hpbmUnIHgxPSctMTAwJScgeTE9Jy0xMDAlJyB4Mj0nMCUnIHkyPScwJSc+CiAgICAgIDxzdG9wIG9mZnNldD0nMCUnIHN0b3AtY29sb3I9J3JnYmEoMjU1LDI1NSwyNTUsMC44KScgLz4KICAgICAgPHN0b3Agb2Zmc2V0PSc1MCUnIHN0b3AtY29sb3I9JyNmZmZmZmYnIC8+CiAgICAgIDxzdG9wIG9mZnNldD0nMTAwJScgc3RvcC1jb2xvcj0ncmdiYSgyNTUsMjU1LDI1NSwwLjgpJyAvPgogICAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSd4MScgdmFsdWVzPSctMTAwJTsgMjAwJScgZHVyPScycycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnIC8+CiAgICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J3kxJyB2YWx1ZXM9Jy0xMDAlOyAyMDAlJyBkdXI9JzJzJyByZXBlYXRDb3VudD0naW5kZWZpbml0ZScgLz4KICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0neDInIHZhbHVlcz0nMCU7IDMwMCUnIGR1cj0nMnMnIHJlcGVhdENvdW50PSdpbmRlZmluaXRlJyAvPgogICAgICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSd5MicgdmFsdWVzPScwJTsgMzAwJScgZHVyPScycycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic2hhZG93Ij4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjIiIHN0ZERldmlhdGlvbj0iMiIgZmxvb2QtY29sb3I9ImJsYWNrIiBmbG9vZC1vcGFjaXR5PSIwLjQiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cGF0aCBzdHJva2U9J2JsYWNrJyBzdHJva2Utd2lkdGg9JzEnIHN0cm9rZS1saW5lam9pbj0ncm91bmQnIGQ9J001IDIgTDE5IDEyIEwxMyAxMyBMMTcgMjEgTDE0IDIyIEwxMCAxNCBMNSAxOCBaJyBmaWxsPSd1cmwoI3NoaW5lKScgZmlsdGVyPSd1cmwoI3NoYWRvdyknLz4KPC9zdmc+") 3 1, auto !important;
+        }
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      @keyframes flash {
+        0% { opacity: 0; }
+        10% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        50% { transform: translateX(10px); }
+        75% { transform: translateX(-10px); }
+      }
+      @keyframes ripple-expand {
+        0% { transform: scale(0); opacity: 1; border-width: 50px; }
+        100% { transform: scale(30); opacity: 0; border-width: 0px; }
+      }
+      @keyframes light-burst {
+        0% { transform: scale(0); opacity: 0; }
+        20% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(4); opacity: 0; }
+      }
+      @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0px); }
+      }
+      .animate-flash { animation: flash 1s ease-out forwards; }
+      .animate-shake { animation: shake 0.4s ease-in-out; }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+
+      /* Custom Minimal Scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.4);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
